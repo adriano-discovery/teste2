@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metodologia MAIS - Metodologia de Aprendizagem Intencional e Sistêmica | Mentor Interativa</title>
+    <style>
+        /* Design System Variables */
+        :root {
+            /* Mentor Interativa Colors */
+            --color-yellow: #FFFF00;
+            --color-burgundy: #771F28;
+            --color-orange-pumpkin: #FF6600;
+            --color-tangerine: #F07F09;
+            --color-pale-dogwood: #F9D8CC;
+            --color-light-yellow: #FFFFE1;
+            --color-platinum: #E8E8E8;
+            --color-blue-deep: #1E3A8A;
+            --color-green-emerald: #059669;
+            --color-gray-dark: #374151;
+            --color-white: #FFFFFF;
+            --color-black: #1F2937;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+            color: var(--color-black);
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-orange-pumpkin) 100%);
+            color: var(--color-white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.3rem;
+        }
+        
+        nav a:hover {
+            border-bottom: 2px solid var(--color-yellow);
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            background: var(--color-white);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            animation: fadeIn 0.6s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-tangerine) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--color-blue-deep);
+        }
+        
+        .intro-highlight {
+            background: linear-gradient(135deg, rgba(255, 255, 0, 0.1), rgba(240, 127, 9, 0.1));
+            padding: 2rem;
+            border-left: 4px solid var(--color-tangerine);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+        
+        /* MASI Acronym Cards */
+        .masi-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .masi-card {
+            background: linear-gradient(135deg, var(--color-white) 0%, var(--color-platinum) 100%);
+            border: 2px solid;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .masi-card:nth-child(1) {
+            border-color: var(--color-tangerine);
+            background: linear-gradient(135deg, rgba(240, 127, 9, 0.05), var(--color-pale-dogwood));
+        }
+        
+        .masi-card:nth-child(2) {
+            border-color: var(--color-green-emerald);
+            background: linear-gradient(135deg, rgba(5, 150, 105, 0.05), #f0f9f7);
+        }
+        
+        .masi-card:nth-child(3) {
+            border-color: var(--color-blue-deep);
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.05), #f0f4ff);
+        }
+        
+        .masi-card:nth-child(4) {
+            border-color: var(--color-burgundy);
+            background: linear-gradient(135deg, rgba(119, 31, 40, 0.05), #fef5f7);
+        }
+        
+        .masi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .masi-card-letter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .masi-card-letter.m { color: var(--color-tangerine); }
+        .masi-card-letter.a { color: var(--color-green-emerald); }
+        .masi-card-letter.s { color: var(--color-blue-deep); }
+        .masi-card-letter.i { color: var(--color-burgundy); }
+        
+        .masi-card-word {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--color-black);
+            margin: 0.5rem 0;
+        }
+        
+        .masi-card-desc {
+            font-size: 0.95rem;
+            color: var(--color-gray-dark);
+            line-height: 1.5;
+        }
+        
+        /* Diferenciais Grid */
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .diferencial-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-platinum);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .diferencial-card:hover {
+            border-color: var(--color-tangerine);
+            box-shadow: 0 8px 20px rgba(240, 127, 9, 0.15);
+            transform: translateY(-5px);
+        }
+        
+        .diferencial-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .diferencial-titulo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-burgundy);
+            margin-bottom: 0.8rem;
+        }
+        
+        .diferencial-desc {
+            font-size: 0.95rem;
+            color: var(--color-gray-dark);
+            line-height: 1.6;
+        }
+        
+        /* Camadas Sistêmicas */
+        .camadas-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .camada {
+            border-radius: 10px;
+            padding: 2rem;
+            color: var(--color-white);
+            transition: all 0.3s ease;
+        }
+        
+        .camada-pedagogica {
+            background: linear-gradient(135deg, var(--color-burgundy) 0%, #a01c2a 100%);
+        }
+        
+        .camada-tecnologica {
+            background: linear-gradient(135deg, var(--color-blue-deep) 0%, #2d5aa8 100%);
+        }
+        
+        .camada-comunicacao {
+            background: linear-gradient(135deg, var(--color-orange-pumpkin) 0%, var(--color-tangerine) 100%);
+        }
+        
+        .camada-gestao {
+            background: linear-gradient(135deg, var(--color-green-emerald) 0%, #0d7a5f 100%);
+        }
+        
+        .camada:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .camada-titulo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .camada-desc {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        /* Etapas Timeline */
+        .etapas-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        .etapas-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-tangerine), var(--color-blue-deep));
+        }
+        
+        .etapa {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .etapa:nth-child(odd) .etapa-content {
+            margin-left: 0;
+            margin-right: auto;
+            width: 48%;
+            text-align: right;
+        }
+        
+        .etapa:nth-child(even) .etapa-content {
+            margin-left: auto;
+            margin-right: 0;
+            width: 48%;
+            text-align: left;
+        }
+        
+        .etapa-numero {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-tangerine), var(--color-orange-pumpkin));
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            z-index: 10;
+        }
+        
+        .etapa-content {
+            background: var(--color-platinum);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--color-tangerine);
+        }
+        
+        .etapa-titulo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-burgundy);
+            margin-bottom: 0.5rem;
+        }
+        
+        .etapa-desc {
+            font-size: 0.9rem;
+            color: var(--color-gray-dark);
+            line-height: 1.5;
+        }
+        
+        /* Case de Sucesso */
+        .case-container {
+            background: linear-gradient(135deg, var(--color-burgundy) 0%, var(--color-orange-pumpkin) 100%);
+            color: var(--color-white);
+            padding: 3rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+        
+        .case-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .metricas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .metrica {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .metrica-numero {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--color-yellow);
+            margin-bottom: 0.5rem;
+        }
+        
+        .metrica-label {
+            font-size: 0.95rem;
+            opacity: 0.95;
+        }
+        
+        /* Resultados Esperados */
+        .resultados-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .resultado-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-platinum);
+            border-radius: 10px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .resultado-card:hover {
+            border-color: var(--color-blue-deep);
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.15);
+        }
+        
+        .resultado-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .resultado-titulo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-blue-deep);
+            margin-bottom: 0.8rem;
+        }
+        
+        .resultado-lista {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .resultado-lista li {
+            padding: 0.5rem 0;
+            color: var(--color-gray-dark);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--color-platinum);
+        }
+        
+        .resultado-lista li:last-child {
+            border-bottom: none;
+        }
+        
+        /* Contato */
+        .contato-container {
+            background: linear-gradient(135deg, var(--color-tangerine) 0%, var(--color-orange-pumpkin) 100%);
+            color: var(--color-white);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .contato-titulo {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contato-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .contato-item {
+            text-align: center;
+        }
+        
+        .contato-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.3rem;
+        }
+        
+        .contato-valor {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        /* Botão Voltar ao Topo */
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background: linear-gradient(135deg, var(--color-tangerine), var(--color-orange-pumpkin));
+            color: var(--color-white);
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        
+        #topBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--color-black);
+            color: var(--color-white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsivo */
+        @media (max-width: 768px) {
+            section {
+                padding: 2rem 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            nav {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .masi-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .etapas-timeline::before {
+                display: none;
+            }
+            
+            .etapa:nth-child(odd) .etapa-content,
+            .etapa:nth-child(even) .etapa-content {
+                width: 100%;
+                text-align: left;
+                margin: 0;
+            }
+            
+            .etapa-numero {
+                position: relative;
+                left: 0;
+                transform: none;
+                margin-bottom: 1rem;
+            }
+            
+            .contato-info {
+                gap: 1.5rem;
+            }
+            
+            main {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🎯 Metodologia MAIS</h1>
+        <p>Metodologia de Aprendizagem Intencional e Sistêmica</p>
+        <nav>
+            <a href="#mais">MAIS</a>
+            <a href="#objetivo">Objetivo</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#camadas">Camadas</a>
+            <a href="#etapas">Etapas</a>
+            <a href="#resultados">Resultados</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Introdução -->
+        <section>
+            <h2>Bem-vindo à Metodologia MAIS</h2>
+            <div class="intro-highlight">
+                <h3>Uma Abordagem Inovadora e Intencional</h3>
+                <p>A Metodologia MAIS é um framework exclusivo da Mentor Interativa, desenvolvido para estruturar soluções de aprendizagem que combinem sistematicidade com intencionalidade. Ela integra conceitos modernos de pedagogia, tecnologia e gestão para criar experiências transformadoras de aprendizagem corporativa.</p>
+            </div>
+        </section>
+
+        <!-- MAIS Acronym -->
+        <section id="mais">
+            <h2>O Significado de MAIS</h2>
+            <p>Cada letra representa um pilar fundamental da metodologia:</p>
+            <div class="masi-cards">
+                <div class="masi-card">
+                    <div class="masi-card-letter m">M</div>
+                    <div class="masi-card-word">Metodologia</div>
+                    <div class="masi-card-desc">Estrutura sistemática que organiza e sistematiza as soluções de aprendizagem com clareza, rigor e coerência conceitual.</div>
+                </div>
+                <div class="masi-card">
+                    <div class="masi-card-letter a">A</div>
+                    <div class="masi-card-word">Aprendizagem</div>
+                    <div class="masi-card-desc">Foco no protagonismo do aprendiz, reconhecendo necessidades reais, aplicando aprendizados na prática e refletindo sobre o impacto transformador da jornada.</div>
+                </div>
+                <div class="masi-card">
+                    <div class="masi-card-letter i">I</div>
+                    <div class="masi-card-word">Intencional</div>
+                    <div class="masi-card-desc">Intencionalidade deliberada em cada ação e momento de aprendizagem para gerar impacto e transformação pessoal e organizacional.</div>
+                </div>
+                <div class="masi-card">
+                    <div class="masi-card-letter s">S</div>
+                    <div class="masi-card-word">Sistêmica</div>
+                    <div class="masi-card-desc">Visão integrada que reconhece as inter-relações entre pessoas, processos e contextos, promovendo mudança sistêmica sustentável.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Objetivo -->
+        <section id="objetivo">
+            <h2>Objetivo da Metodologia MAIS</h2>
+            <p>A Metodologia MAIS visa <strong>capacitar líderes e colaboradores</strong> através de uma abordagem integrada que combina:</p>
+            <ul style="margin-left: 2rem; margin-top: 1rem;">
+                <li style="margin: 0.8rem 0;"><strong>Aprendizagem Formal:</strong> Conhecimento teórico estruturado e contextualizado</li>
+                <li style="margin: 0.8rem 0;"><strong>Aprendizagem Prática:</strong> Aplicação real de ferramentas e tomada de decisão</li>
+                <li style="margin: 0.8rem 0;"><strong>Aprendizagem Social:</strong> Troca colaborativa, reflexão coletiva e validação de comportamentos</li>
+                <li style="margin: 0.8rem 0;"><strong>Intencionalidade:</strong> Protagonismo do aprendiz em sua própria evolução</li>
+            </ul>
+        </section>
+
+        <!-- Diferenciais -->
+        <section id="diferenciais">
+            <h2>Diferenciais da Metodologia MAIS</h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🎯</div>
+                    <div class="diferencial-titulo">Sistematicidade Rigorosa</div>
+                    <div class="diferencial-desc">Arquitetura integrada com 4 camadas complementares que garantem coerência pedagógica e tecnológica em toda a jornada.</div>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🧠</div>
+                    <div class="diferencial-titulo">Aprendizagem Intencional</div>
+                    <div class="diferencial-desc">Protagonismo do aprendiz, reconhecendo necessidades reais, aplicando aprendizados e refletindo sobre impacto prático.</div>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">⚙️</div>
+                    <div class="diferencial-titulo">Integração 70-20-10</div>
+                    <div class="diferencial-desc">Equilibra aprendizagem formal (70%), prática em campo (20%) e social/colaborativa (10%) para máximo impacto.</div>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">🤖</div>
+                    <div class="diferencial-titulo">IA e Tecnologia</div>
+                    <div class="diferencial-desc">Integração de Tutores e Assistentes Virtuais para personalização, engajamento e acompanhamento contínuo.</div>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">👥</div>
+                    <div class="diferencial-titulo">Momentos Colaborativos</div>
+                    <div class="diferencial-desc">Praças de Aprendizagem presenciais ou síncronas que consolidam aprendizagem e criam comunidade de prática.</div>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">📊</div>
+                    <div class="diferencial-titulo">Avaliação Contínua</div>
+                    <div class="diferencial-desc">Monitoramento de dados, analytics e validação pedagógica em cada etapa para ajuste e melhoria contínua.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Por Que Utilizar -->
+        <section>
+            <h2>Por Que Utilizar Esta Metodologia</h2>
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="background: linear-gradient(135deg, rgba(255, 255, 0, 0.1), rgba(240, 127, 9, 0.1)); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--color-tangerine);">
+                    <h3 style="margin-top: 0;">✅ Alinhamento Estratégico</h3>
+                    <p>Garante que toda solução de aprendizagem esteja alinhada aos objetivos estratégicos da organização e ao propósito transformador desejado.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(5, 150, 105, 0.05)); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--color-green-emerald);">
+                    <h3 style="margin-top: 0;">✅ Impacto Mensurável</h3>
+                    <p>Integração de avaliação contínua e analytics permite medir real impacto em comportamentos, decisões e resultados operacionais.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(30, 58, 138, 0.05)); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--color-blue-deep);">
+                    <h3 style="margin-top: 0;">✅ Escalabilidade</h3>
+                    <p>Arquitetura modular e integrada permite escalar a solução, incorporar novos módulos e adaptar conforme necessidade organizacional.</p>
+                </div>
+                <div style="background: linear-gradient(135deg, rgba(119, 31, 40, 0.1), rgba(119, 31, 40, 0.05)); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--color-burgundy);">
+                    <h3 style="margin-top: 0;">✅ Engajamento Genuíno</h3>
+                    <p>Combinação de momentos formais, práticos, sociais e intencionalidade do aprendiz gera alta motivação e engajamento sustentado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camadas Sistêmicas -->
+        <section id="camadas">
+            <h2>As 4 Camadas Sistêmicas da MAIS</h2>
+            <p style="margin-bottom: 2rem;">A Metodologia MAIS se estrutura em 4 camadas complementares que operam de forma integrada:</p>
+            <div class="camadas-container">
+                <div class="camada camada-pedagogica">
+                    <div class="camada-titulo">🎓 Camada Pedagógica</div>
+                    <div class="camada-desc">Fundamentação conceitual, design instrucional, objetivos de aprendizagem, estrutura de conteúdos e estratégias de ensino alinhadas ao propósito organizacional.</div>
+                </div>
+                <div class="camada camada-tecnologica">
+                    <div class="camada-titulo">💻 Camada Tecnológica</div>
+                    <div class="camada-desc">Plataformas digitais, SCORM, gamificação, Inteligência Artificial, tutores virtuais e analytics para ampliar alcance, personalização e eficiência.</div>
+                </div>
+                <div class="camada camada-comunicacao">
+                    <div class="camada-titulo">📢 Camada de Comunicação</div>
+                    <div class="camada-desc">Narrativa estratégica, mensagens-chave, campanhas de engajamento, storytelling e convocações para manter foco e conectar aprendizes aos marcos da jornada.</div>
+                </div>
+                <div class="camada camada-gestao">
+                    <div class="camada-titulo">📋 Camada de Gestão</div>
+                    <div class="camada-desc">Governança, validações, Praças de Aprendizagem, monitoramento pedagógico e técnico, evidências e relatórios para garantir qualidade e impacto.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Etapas -->
+        <section id="etapas">
+            <h2>As 5 Etapas da Metodologia MAIS</h2>
+            <p style="margin-bottom: 2rem;">A aplicação da MAIS segue um ciclo estruturado de 5 etapas:</p>
+            <div class="etapas-timeline">
+                <div class="etapa">
+                    <div class="etapa-numero">01</div>
+                    <div class="etapa-content">
+                        <div class="etapa-titulo">Diagnóstico e Design</div>
+                        <div class="etapa-desc">Análise profunda das necessidades, contexto organizacional, públicos e definição da estratégia de aprendizagem integrada.</div>
+                    </div>
+                </div>
+                <div class="etapa">
+                    <div class="etapa-numero">02</div>
+                    <div class="etapa-content">
+                        <div class="etapa-titulo">Desenvolvimento de Conteúdos</div>
+                        <div class="etapa-desc">Criação de materiais pedagógicos, recursos digitais e tecnológicos alinhados à arquitetura MAIS nas 4 camadas.</div>
+                    </div>
+                </div>
+                <div class="etapa">
+                    <div class="etapa-numero">03</div>
+                    <div class="etapa-content">
+                        <div class="etapa-titulo">Implementação e Piloto</div>
+                        <div class="etapa-desc">Testes, ajustes, validações pedagógicas e técnicas, seguidos de piloto com grupo reduzido para refinar antes da escala.</div>
+                    </div>
+                </div>
+                <div class="etapa">
+                    <div class="etapa-numero">04</div>
+                    <div class="etapa-content">
+                        <div class="etapa-titulo">Lançamento e Acompanhamento</div>
+                        <div class="etapa-desc">Rollout completo, campanhas de engajamento, suporte contínuo, monitoramento de participação e uso de tecnologias.</div>
+                    </div>
+                </div>
+                <div class="etapa">
+                    <div class="etapa-numero">05</div>
+                    <div class="etapa-content">
+                        <div class="etapa-titulo">Avaliação e Melhoria Contínua</div>
+                        <div class="etapa-desc">Análise de impacto, coleta de feedback, relatórios de resultados e iterações para otimização e sustentação da jornada.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resultados Esperados -->
+        <section id="resultados">
+            <h2>Resultados Esperados da Aplicação MAIS</h2>
+            <div class="resultados-grid">
+                <div class="resultado-card">
+                    <div class="resultado-icon">🎯</div>
+                    <div class="resultado-titulo">Resultados Comportamentais</div>
+                    <ul class="resultado-lista">
+                        <li>✓ Mudanças observáveis em comportamentos e tomada de decisão</li>
+                        <li>✓ Aumento de protagonismo e intencionalidade no aprendizado</li>
+                        <li>✓ Fortalecimento de cultura de segurança e excelência</li>
+                        <li>✓ Desenvolvimento de liderança humanizada e consciente</li>
+                    </ul>
+                </div>
+                <div class="resultado-card">
+                    <div class="resultado-icon">📊</div>
+                    <div class="resultado-titulo">Resultados Operacionais</div>
+                    <ul class="resultado-lista">
+                        <li>✓ Redução de incidentes e acidentes</li>
+                        <li>✓ Melhoria em indicadores de produtividade</li>
+                        <li>✓ Otimização de processos e fluxos de trabalho</li>
+                        <li>✓ Engajamento sustentado de equipes</li>
+                    </ul>
+                </div>
+                <div class="resultado-card">
+                    <div class="resultado-icon">🚀</div>
+                    <div class="resultado-titulo">Resultados Estratégicos</div>
+                    <ul class="resultado-lista">
+                        <li>✓ Fortalecimento de cultura organizacional</li>
+                        <li>✓ Aceleração de transformação digital e cultural</li>
+                        <li>✓ Alinhamento com objetivos estratégicos</li>
+                        <li>✓ Escalabilidade de soluções de aprendizagem</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato">
+            <div class="contato-container">
+                <h2 style="color: var(--color-white); -webkit-text-fill-color: unset; background: none; margin-bottom: 0.5rem;">📞 Fale com a Gente</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">Saiba como a Metodologia MAIS pode transformar sua organização</p>
+                
+                <div class="contato-info">
+                    <div class="contato-item">
+                        <div class="contato-label">📧 Email</div>
+                        <div class="contato-valor">mentor@mentorinterativa.com.br</div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-label">📱 Telefone</div>
+                        <div class="contato-valor">(12) 4141-0064</div>
+                    </div>
+                    <div class="contato-item">
+                        <div class="contato-label">🌐 Website</div>
+                        <div class="contato-valor">www.mentorinterativa.com.br</div>
+                    </div>
+                </div>
+                
+                <p style="font-size: 0.95rem; margin-top: 2rem; opacity: 0.9;">Mentor Interativa - Especialista em Estruturação de Metodologias e Soluções de Aprendizagem | Fortaleza, CE</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Mentor Interativa. Metodologia MAIS - Todos os direitos reservados.</p>
+        <p>Especialista em Aprendizagem na Indústria</p>
+    </footer>
+
+    <!-- Botão Voltar ao Topo -->
+    <button id="topBtn" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Função de Scroll Suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Botão Voltar ao Topo
+        window.onscroll = function() {
+            const topBtn = document.getElementById('topBtn');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+
+        function scrollToTop() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
